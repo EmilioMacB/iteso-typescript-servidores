@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { getUsers } from './controller';
+import { getUsers, showUploadForm, uploadPic } from './controller';
 import { authMiddleware } from '../middlewares/auth';
-
+import {upload} from './../middlewares/upload'
 
 const router = Router();
 
@@ -25,5 +25,11 @@ const router = Router();
  *      description: missing token
  */
 router.get('', authMiddleware, getUsers)
+router.get('/profile', showUploadForm); 
+router.get('/profile', upload.single('imagen') ,uploadPic);
+
+
+router.post('/profile', upload.single('imagen') ,uploadPic);
+router.post('/documents', upload.single('documento') ,uploadPic);
 
 export default router;
